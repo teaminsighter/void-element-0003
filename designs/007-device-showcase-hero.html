@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeeMovies Device Showcase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+        }
+
+        .showcase-container {
+            position: relative;
+            width: 100%;
+            max-width: 1400px;
+            height: 800px;
+            perspective: 2000px;
+        }
+
+        /* MacBook Animation */
+        .macbook {
+            position: absolute;
+            width: 700px;
+            height: 450px;
+            left: 50%;
+            top: 45%;
+            transform: translate(-50%, -50%) rotateX(15deg) rotateY(-10deg);
+            animation: macbookFloat 6s ease-in-out infinite;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes macbookFloat {
+            0%, 100% {
+                transform: translate(-50%, -50%) rotateX(15deg) rotateY(-10deg) translateY(0);
+            }
+            50% {
+                transform: translate(-50%, -50%) rotateX(15deg) rotateY(-10deg) translateY(-20px);
+            }
+        }
+
+        .macbook-frame {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 100%);
+            border-radius: 20px;
+            padding: 12px;
+            box-shadow:
+                0 50px 100px rgba(0,0,0,0.8),
+                0 20px 40px rgba(0,0,0,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        .macbook-screen {
+            width: 100%;
+            height: 100%;
+            background: #141414;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .macbook-base {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 40px;
+            background: linear-gradient(180deg, #3a3a3a 0%, #1a1a1a 100%);
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+
+        /* iPhone Animation */
+        .iphone {
+            position: absolute;
+            width: 200px;
+            height: 400px;
+            right: 15%;
+            top: 50%;
+            transform: translateY(-50%) rotateY(-15deg) rotateX(5deg);
+            animation: iphoneFloat 5s ease-in-out infinite;
+            animation-delay: 0.5s;
+            transform-style: preserve-3d;
+            z-index: 10;
+        }
+
+        @keyframes iphoneFloat {
+            0%, 100% {
+                transform: translateY(-50%) rotateY(-15deg) rotateX(5deg) translateY(0);
+            }
+            50% {
+                transform: translateY(-50%) rotateY(-15deg) rotateX(5deg) translateY(-30px);
+            }
+        }
+
+        .iphone-frame {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #3a3a3a 0%, #1a1a1a 100%);
+            border-radius: 30px;
+            padding: 8px;
+            box-shadow:
+                0 30px 60px rgba(0,0,0,0.7),
+                0 10px 30px rgba(0,0,0,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .iphone-screen {
+            width: 100%;
+            height: 100%;
+            background: #141414;
+            border-radius: 22px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Screen Content - WeeMovies UI */
+        .screen-header {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+        }
+
+        .logo {
+            color: #e50914;
+            font-weight: 900;
+            font-size: 24px;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            margin-left: 40px;
+        }
+
+        .nav-links span {
+            color: #e5e5e5;
+            font-size: 14px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-links span:hover {
+            color: #b3b3b3;
+        }
+
+        .hero-section {
+            position: relative;
+            height: 280px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .trending-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #e50914;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero-title {
+            color: white;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #a3a3a3;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .match {
+            color: #46d369;
+            font-weight: 600;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            background: #e50914;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #f40612;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: rgba(109, 109, 110, 0.7);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(109, 109, 110, 0.9);
+        }
+
+        .movie-row {
+            padding: 20px;
+        }
+
+        .row-title {
+            color: #e5e5e5;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .movie-grid {
+            display: flex;
+            gap: 10px;
+        }
+
+        .movie-card {
+            width: 120px;
+            height: 170px;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: cardAppear 0.6s ease-out backwards;
+        }
+
+        .movie-card:nth-child(1) { animation-delay: 0.1s; }
+        .movie-card:nth-child(2) { animation-delay: 0.2s; }
+        .movie-card:nth-child(3) { animation-delay: 0.3s; }
+        .movie-card:nth-child(4) { animation-delay: 0.4s; }
+        .movie-card:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .movie-card:hover {
+            transform: scale(1.15);
+            z-index: 10;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .movie-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #e50914 0%, #b20710 100%);
+            opacity: 0.3;
+        }
+
+        .movie-title {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* iPhone Screen Content */
+        .iphone .hero-section {
+            height: 180px;
+            padding: 15px;
+        }
+
+        .iphone .hero-title {
+            font-size: 18px;
+        }
+
+        .iphone .hero-meta {
+            font-size: 10px;
+            margin-bottom: 10px;
+        }
+
+        .iphone .btn-primary,
+        .iphone .btn-secondary {
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        .iphone .movie-card {
+            width: 70px;
+            height: 100px;
+        }
+
+        /* Glow Effects */
+        .glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.3;
+            animation: glowPulse 8s ease-in-out infinite;
+        }
+
+        .glow-1 {
+            background: #e50914;
+            top: -200px;
+            left: -200px;
+        }
+
+        .glow-2 {
+            background: #1a1a2e;
+            bottom: -200px;
+            right: -200px;
+            animation-delay: 4s;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .macbook {
+                width: 500px;
+                height: 320px;
+            }
+            .iphone {
+                width: 150px;
+                height: 300px;
+                right: 10%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="showcase-container">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+
+        <!-- MacBook -->
+        <div class="macbook">
+            <div class="macbook-frame">
+                <div class="macbook-screen">
+                    <div class="screen-header">
+                        <span class="logo">Netflix</span>
+                        <div class="nav-links">
+                            <span>Home</span>
+                            <span>Movies</span>
+                            <span>TV Shows</span>
+                            <span>My List</span>
+                        </div>
+                    </div>
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <div class="trending-badge">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                #5 TRENDING TODAY
+                            </div>
+                            <h1 class="hero-title">How to Train<br>Your Dragon</h1>
+                            <div class="hero-meta">
+                                <span class="match">79% Match</span>
+                                <span>2025</span>
+                                <span>16+</span>
+                                <span>2h 15m</span>
+                                <span>★ 7.9</span>
+                            </div>
+                            <div class="hero-buttons">
+                                <button class="btn-primary">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                    Play Now
+                                </button>
+                                <button class="btn-secondary">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
+                                    </svg>
+                                    My List
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="movie-row">
+                        <div class="row-title">Trending Now</div>
+                        <div class="movie-grid">
+                            <div class="movie-card">
+                                <div class="movie-title">The Running Man</div>
+                            </div>
+                            <div class="movie-card">
+                                <div class="movie-title">Final Destination</div>
+                            </div>
+                            <div class="movie-card">
+                                <div class="movie-title">To All the Boys</div>
+                            </div>
+                            <div class="movie-card">
+                                <div class="movie-title">Napoleon</div>
+                            </div>
+                            <div class="movie-card">
+                                <div class="movie-title">Dune: Part Two</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="macbook-base"></div>
+        </div>
+
+        <!-- iPhone -->
+        <div class="iphone">
+            <div class="iphone-frame">
+                <div class="iphone-screen">
+                    <div class="screen-header">
+                        <span class="logo" style="font-size: 16px;">N</span>
+                    </div>
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <div class="trending-badge" style="font-size: 9px; padding: 4px 8px;">
+                                <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                #1 TRENDING
+                            </div>
+                            <h1 class="hero-title">Avatar:<br>The Way of Water</h1>
+                            <div class="hero-meta">
+                                <span class="match">92% Match</span>
+                                <span>2024</span>
+                            </div>
+                            <div class="hero-buttons">
+                                <button class="btn-primary">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                    Play
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="movie-row" style="padding: 10px;">
+                        <div class="row-title" style="font-size: 12px;">Popular</div>
+                        <div class="movie-grid">
+                            <div class="movie-card"></div>
+                            <div class="movie-card"></div>
+                            <div class="movie-card"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

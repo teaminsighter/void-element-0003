@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY ELEMENT — Design Collection</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --bg: #060608;
+      --surface: #0e0e12;
+      --surface2: #16161d;
+      --border: #1e1e28;
+      --border-hover: #2a2a38;
+      --text: #e8e8ed;
+      --text-dim: #6e6e80;
+      --accent: #7c5cfc;
+      --accent-dim: rgba(124, 92, 252, 0.15);
+      --green: #34d399;
+      --radius: 12px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ═══ NAVBAR ═══ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      background: rgba(6, 6, 8, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-stats {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .nav-stats b { color: var(--accent); }
+
+    /* ═══ SEARCH ═══ */
+    .search-bar {
+      padding: 20px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 500px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input::placeholder { color: var(--text-dim); }
+    .search-input:focus { border-color: var(--accent); }
+
+    /* ═══ GRID ═══ */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      gap: 24px;
+      padding: 32px;
+    }
+
+    /* ═══ CARD ═══ */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+    }
+
+    .card-preview {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card-preview iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      pointer-events: none;
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: background 0.25s;
+    }
+
+    .card:hover .card-overlay {
+      background: rgba(0,0,0,0.4);
+    }
+
+    .overlay-btn {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.25s, transform 0.25s;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+    }
+
+    .card:hover .overlay-btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-fullscreen {
+      background: #fff;
+      color: #000;
+    }
+
+    .btn-code {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* Card Info */
+    .card-info {
+      padding: 20px;
+    }
+
+    .card-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .card-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface2);
+      color: var(--text-dim);
+      letter-spacing: 0.02em;
+    }
+
+    .tag-type { background: var(--accent-dim); color: var(--accent); }
+    .tag-mood { background: rgba(52, 211, 153, 0.1); color: var(--green); }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-colors {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .color-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+    }
+
+    .card-blend {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* ═══ FULLSCREEN MODAL ═══ */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: #000;
+    }
+
+    .modal.active { display: block; }
+
+    .modal iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .modal-close {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1001;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ═══ CODE MODAL ═══ */
+    .code-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      overflow-y: auto;
+    }
+
+    .code-modal.active { display: flex; align-items: flex-start; justify-content: center; }
+
+    .code-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 800px;
+      margin-top: 20px;
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-header h3 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .code-copy-btn {
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .code-copy-btn:hover { opacity: 0.85; }
+
+    .code-content {
+      padding: 20px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .code-content pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.7;
+      color: #c8c8d0;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .code-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ═══ EMPTY STATE ═══ */
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--text-dim);
+    }
+
+    .empty p { font-size: 15px; }
+
+    /* ═══ RESPONSIVE ═══ */
+    @media (max-width: 500px) {
+      .grid { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
+      .navbar { padding: 14px 16px; }
+      .search-bar { padding: 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">MY<span>.</span>ELEMENT</div>
+    <div class="nav-stats"><b id="designCount">0</b> designs collected</div>
+  </nav>
+
+  <div class="search-bar">
+    <input type="text" class="search-input" id="searchInput" placeholder="Search designs... try 'neon', 'warm', 'ocean', 'background animation'..." />
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <!-- Fullscreen Preview Modal -->
+  <div class="modal" id="fullModal">
+    <button class="modal-close" onclick="closeFullscreen()">&#10005;</button>
+    <iframe id="fullFrame"></iframe>
+  </div>
+
+  <!-- Code Viewer Modal -->
+  <div class="code-modal" id="codeModal">
+    <button class="code-close" onclick="closeCode()">&#10005;</button>
+    <div class="code-box">
+      <div class="code-header">
+        <h3 id="codeTitle">Code</h3>
+        <button class="code-copy-btn" id="codeCopyBtn" onclick="copyCurrentCode()">Copy Code</button>
+      </div>
+      <div class="code-content">
+        <pre id="codeContent"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let designs = [];
+    let currentCode = '';
+
+    // Load designs from API
+    async function loadDesigns() {
+      const res = await fetch('/api/designs');
+      const data = await res.json();
+      designs = data.designs;
+      document.getElementById('designCount').textContent = data.total_designs;
+      renderDesigns(designs);
+    }
+
+    // Render design cards
+    function renderDesigns(list) {
+      const grid = document.getElementById('grid');
+
+      if (list.length === 0) {
+        grid.innerHTML = '<div class="empty"><p>No designs match your search</p></div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(d => {
+        const tags = d.tags;
+        const colors = tags.colors || [];
+        const colorDots = colors.map(c => {
+          const hex = c.match(/#[0-9a-fA-F]+/)?.[0] || '#333';
+          return `<div class="color-dot" style="background:${hex}" title="${c}"></div>`;
+        }).join('');
+
+        const tagChips = [
+          `<span class="tag tag-type">${tags.type || d.category}</span>`,
+          tags.temperature ? `<span class="tag">${tags.temperature}</span>` : '',
+          tags.mood ? `<span class="tag tag-mood">${tags.mood.split(',')[0].trim()}</span>` : '',
+          tags.blend_mode ? `<span class="tag">${tags.blend_mode}</span>` : '',
+          tags.best_for ? `<span class="tag">${tags.best_for.split(',')[0].trim()}</span>` : '',
+          d.technique ? `<span class="tag">${d.technique}</span>` : '',
+        ].filter(Boolean).join('');
+
+        const fileName = d.file.split('/').pop();
+
+        return `
+          <div class="card" data-id="${d.id}">
+            <div class="card-preview">
+              <iframe src="/${d.file}" loading="lazy"></iframe>
+              <div class="card-overlay">
+                <button class="overlay-btn btn-fullscreen" onclick="openFullscreen('/${d.file}')">Fullscreen</button>
+                <button class="overlay-btn btn-code" onclick="openCode('${fileName}', '${d.name}')">View Code</button>
+              </div>
+            </div>
+            <div class="card-info">
+              <div class="card-id">#${d.id}</div>
+              <div class="card-name">${d.name}</div>
+              <div class="card-tags">${tagChips}</div>
+              <div class="card-meta">
+                <div class="card-colors">${colorDots}</div>
+                <span class="card-blend">opacity: ${tags.opacity} · ${tags.blend_mode}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Search
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      if (!q) return renderDesigns(designs);
+
+      const results = designs.filter(d => {
+        const tags = d.tags;
+        const searchable = [
+          d.name, d.id, d.category, d.technique,
+          tags.type, tags.pattern, tags.motion,
+          tags.temperature, tags.mood, tags.blend_mode,
+          tags.lighting, tags.complexity, tags.best_for,
+          ...(tags.colors || [])
+        ].filter(Boolean).join(' ').toLowerCase();
+        return searchable.includes(q);
+      });
+
+      renderDesigns(results);
+    });
+
+    // Fullscreen
+    function openFullscreen(src) {
+      document.getElementById('fullFrame').src = src;
+      document.getElementById('fullModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeFullscreen() {
+      document.getElementById('fullModal').classList.remove('active');
+      document.getElementById('fullFrame').src = '';
+      document.body.style.overflow = '';
+    }
+
+    // Code viewer
+    async function openCode(fileName, name) {
+      const res = await fetch('/api/code/' + fileName);
+      currentCode = await res.text();
+      document.getElementById('codeTitle').textContent = name;
+      document.getElementById('codeContent').textContent = currentCode;
+      document.getElementById('codeModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCode() {
+      document.getElementById('codeModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    async function copyCurrentCode() {
+      await navigator.clipboard.writeText(currentCode);
+      const btn = document.getElementById('codeCopyBtn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy Code', 1500);
+    }
+
+    // Close modals on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeFullscreen();
+        closeCode();
+      }
+    });
+
+    // Init
+    loadDesigns();
+  </script>
+
+</body>
+</html>

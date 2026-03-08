@@ -1,0 +1,152 @@
+{
+  "project": "MY_ELEMENT",
+  "description": "Imran's personal design collection — AI-tagged and naturally searchable",
+  "created": "2026-03-03",
+  "total_designs": 7,
+  "designs": [
+    {
+      "id": "001",
+      "name": "Sliding Diagonal BG — Original",
+      "file": "designs/001-sliding-bg-original.html",
+      "added": "2026-03-03",
+      "category": "background-animation",
+      "technique": "css-animation, mix-blend-mode, background-image-overlay",
+      "tags": {
+        "type": "background animation",
+        "pattern": "3 sliding diagonal gradient layers over photo",
+        "motion": "horizontal slide, alternating, ease-in-out, staggered 3s/4s/5s",
+        "colors": ["#6c3 (green)", "#09f (blue)"],
+        "temperature": "mixed",
+        "mood": "trust, growth, technology",
+        "blend_mode": "multiply",
+        "opacity": 0.55,
+        "lighting": "colorful gradient blend over dark photo",
+        "best_for": "SaaS hero, product landing page"
+      }
+    },
+    {
+      "id": "002",
+      "name": "Sliding Diagonal BG — Sunset",
+      "file": "designs/002-sliding-bg-sunset.html",
+      "added": "2026-03-03",
+      "category": "background-animation",
+      "technique": "css-animation, mix-blend-mode, background-image-overlay",
+      "tags": {
+        "type": "background animation",
+        "pattern": "3 sliding diagonal gradient layers over photo",
+        "motion": "horizontal slide, alternating, ease-in-out, staggered 3s/4s/5s",
+        "colors": ["#ff6b35 (orange)", "#ffd166 (yellow)"],
+        "temperature": "warm",
+        "mood": "urgency, energy, excitement",
+        "blend_mode": "multiply",
+        "opacity": 0.6,
+        "lighting": "bright warm glow over photo",
+        "best_for": "e-commerce launch, promo pages"
+      }
+    },
+    {
+      "id": "003",
+      "name": "Sliding Diagonal BG — Ocean",
+      "file": "designs/003-sliding-bg-ocean.html",
+      "added": "2026-03-03",
+      "category": "background-animation",
+      "technique": "css-animation, mix-blend-mode, background-image-overlay",
+      "tags": {
+        "type": "background animation",
+        "pattern": "3 sliding diagonal gradient layers over photo",
+        "motion": "horizontal slide, alternating, ease-in-out, staggered 3s/4s/5s",
+        "colors": ["#0077b6 (deep blue)", "#00b4d8 (cyan)"],
+        "temperature": "cool",
+        "mood": "calm, trust, innovation",
+        "blend_mode": "multiply",
+        "opacity": 0.65,
+        "lighting": "deep cool tones over photo",
+        "best_for": "startup one-pager, tech company"
+      }
+    },
+    {
+      "id": "004",
+      "name": "Sliding Diagonal BG — Ember",
+      "file": "designs/004-sliding-bg-ember.html",
+      "added": "2026-03-03",
+      "category": "background-animation",
+      "technique": "css-animation, mix-blend-mode, background-image-overlay",
+      "tags": {
+        "type": "background animation",
+        "pattern": "3 sliding diagonal gradient layers over photo",
+        "motion": "horizontal slide, alternating, ease-in-out, staggered 3s/4s/5s",
+        "colors": ["#e63946 (red)", "#f4a261 (orange)"],
+        "temperature": "hot",
+        "mood": "urgency, heat, deadline, passion",
+        "blend_mode": "multiply",
+        "opacity": 0.6,
+        "lighting": "fiery warm glow over photo",
+        "best_for": "event landing, conference, countdown"
+      }
+    },
+    {
+      "id": "005",
+      "name": "Sliding Diagonal BG — Midnight",
+      "file": "designs/005-sliding-bg-midnight.html",
+      "added": "2026-03-03",
+      "category": "background-animation",
+      "technique": "css-animation, mix-blend-mode:screen, background-image-overlay",
+      "tags": {
+        "type": "background animation",
+        "pattern": "3 sliding diagonal gradient layers over photo",
+        "motion": "horizontal slide, alternating, ease-in-out, staggered 3s/4s/5s",
+        "colors": ["#2d00f7 (electric purple)", "#e500a4 (magenta)"],
+        "temperature": "cool-neon",
+        "mood": "bold, creative, futuristic, edgy",
+        "blend_mode": "screen",
+        "opacity": 0.45,
+        "lighting": "neon glow emission on dark photo, screen blend",
+        "best_for": "agency portfolio, creative studio"
+      }
+    },
+    {
+      "id": "006",
+      "name": "Sliding Diagonal BG — Mono",
+      "file": "designs/006-sliding-bg-mono.html",
+      "added": "2026-03-03",
+      "category": "background-animation",
+      "technique": "css-animation, mix-blend-mode, background-image-overlay",
+      "tags": {
+        "type": "background animation",
+        "pattern": "3 sliding diagonal gradient layers over photo",
+        "motion": "horizontal slide, alternating, ease-in-out, staggered 3s/4s/5s",
+        "colors": ["#1a1a1a (near black)", "#555 (gray)"],
+        "temperature": "neutral",
+        "mood": "elegant, minimal, understated, professional",
+        "blend_mode": "multiply",
+        "opacity": 0.75,
+        "lighting": "dark subtle movement over photo",
+        "best_for": "designer portfolio, minimal brand"
+      }
+    },
+    {
+      "id": "007",
+      "name": "Device Showcase Hero — Floating MacBook + iPhone",
+      "file": "designs/007-device-showcase-hero.html",
+      "added": "2026-03-03",
+      "category": "hero-animation",
+      "technique": "css-animation, 3d-perspective, css-only",
+      "tags": {
+        "type": "hero device showcase",
+        "pattern": "floating 3D MacBook and iPhone with streaming UI inside",
+        "motion": "floating up/down (6s macbook, 5s iphone), pulsing glow orbs (8s), staggered card appear, pulsing trending badge",
+        "colors": ["#e50914 (netflix red)", "#1a1a2e (dark navy)", "#0f3460 (deep blue)", "#46d369 (match green)"],
+        "temperature": "dark with warm red accents",
+        "mood": "cinematic, premium, tech showcase, modern streaming",
+        "blend_mode": "none",
+        "opacity": "varied (glow 0.2-0.4)",
+        "lighting": "red and navy glow orbs, blurred 150px, dark ambient background",
+        "complexity": "advanced",
+        "devices": "macbook (laptop) + iphone (mobile) side by side",
+        "perspective": "2000px, 3D rotateX/rotateY transforms",
+        "content_inside": "Netflix/streaming style UI with nav, hero banner, trending badge, movie cards",
+        "best_for": "streaming app showcase, SaaS product demo, app landing page hero, multi-device preview"
+      }
+    }
+  ]
+}
